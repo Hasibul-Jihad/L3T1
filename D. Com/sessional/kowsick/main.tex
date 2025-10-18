@@ -1,0 +1,254 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}  % For title formatting
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{caption}
+\geometry{margin=1in}
+\setstretch{1.5}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mypython}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4
+}
+
+\lstset{style=mypython}
+
+\geometry{margin=1in}
+
+
+
+\begin{document}
+
+%cover page
+\includepdf[pages = {1}]{ETE 306 cover page FSK}
+
+\section*{Objective:}
+\begin{enumerate}
+    \item To understand the modulation and demodulation of Frequency Shift Keying(FSK).
+    \item To implement and observe FSK modulation and demodulation waveform using both practical setup and MATLAB.
+    \item To examine the attenuation \& noise effect on FSK modulated signal.
+\end{enumerate}
+
+\section*{Apparatus:}
+
+\begin{itemize}
+    \item For Hardware Implementation
+        \begin{enumerate}
+            \item Experimental Module mod.MCM31/EV
+            \item Power Supply mod. PSLC/EV
+            \item Digital Oscilloscope
+            \item Connecting Wires
+        \end{enumerate}
+    \item For Software Implementation
+        \begin{enumerate}
+            \item MATLAB R2024a
+        \end{enumerate}
+\end{itemize}
+
+\newpage
+
+\section*{Implementation:}
+    \subsection*{Hardware Implementation:}
+        \large{Block diagram of the setup:}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.8\textwidth]{FSK modulation ckt diagram.png}
+              \caption{Experimental setup for FSK modulation}
+            \end{figure}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.8\textwidth]{FSK demodulation ckt diagram.png}
+              \caption{Experimental setup for FSK demodulation}
+            \end{figure}
+    
+\newpage
+
+    \subsection*{Software Implementation:}
+        \subsubsection*{Using algorithm:}
+            \large{Program for FSK modulation:}
+                \begin{lstlisting}
+        clear all;
+        close all;
+        clc;
+                    
+        Noit=1e4;
+        x = randi([0 1],Noit,1); 
+        
+        figure(1);
+        subplot(2,2,1); 
+        stairs(x(1:8),'Linewidth',2); 
+        title('Message signal'); 
+        ylabel('Amplitude'); 
+        Tb = 0.002;     
+        br = 1/Tb;    
+        
+        fs = 1000;      
+        
+        fc0 = 3000;    
+        fc1 = 10000; 
+        t1=0:1/(100*fs):Tb;
+
+        s1 = cos(2*pi*fc0*t1);
+        s2 = cos(2*pi*fc1*t1);
+        s3 = sin(2*pi*fc0*t1);
+        s4 = sin(2*pi*fc1*t1);
+        subplot(2,2,2); 
+        plot(t1,s1);
+        title('Carrier Signal Fc0 3Khz'); 
+        xlabel('Time'); 
+        ylabel('Amplitude'); 
+        
+        subplot(2,2,3); 
+        plot(t1,s2);
+        title('Carrier Signal Fc1 10 Khz'); 
+        xlabel('Time'); 
+        ylabel('Amplitude'); 
+        mod_Signal = [];
+        for (i = 1:1:Noit)
+            if (x(i) == 1)
+                y = cos(2*pi*fc0*t1);
+            else
+                y = cos(2*pi*fc1*t1);
+            end
+            mod_Signal = [mod_Signal y];
+        end
+        t2 = 0:1/(100*fs):Tb*Noit;
+        subplot(2,2,4); 
+        plot(t2(1:8*length(t1)),mod_Signal(1:8*length(t1)));
+        title('Modulated Signal for 8 bits'); 
+        xlabel('Time'); 
+        ylabel('Amplitude');
+        rx_Signal = [];
+                \end{lstlisting}
+        
+            \large{Program for Channel:}
+                \begin{lstlisting}
+        step1 = length(mod_Signal)/11;
+        snrdB = -10;
+        for n1 = step1:step1:length(mod_Signal)
+            rx_Signal = [rx_Signal awgn(mod_Signal(n1-(step1-1):n1),snrdB)];
+            snrdB = snrdB + 2;
+        end
+
+        figure(2);
+        subplot(2,1,1); 
+        plot(t2(1:8*length(t1)),mod_Signal(1:8*length(t1)));   
+        title('Modulated signal'); 
+        ylabel('Amplitude'); 
+            
+        subplot(2,1,2); 
+        plot(t2(1:8*length(t1)),rx_Signal(1:8*length(t1)));  
+        title('RX signal with AWGN'); 
+        ylabel('Amplitude'); 
+                \end{lstlisting}
+        
+            \large{Program for FSK demodulator:}
+                \begin{lstlisting}
+        s = length(t1);
+        step = rx_Signal / s;
+        demod = [];
+        demod2 = [];   
+        for n = s:s:length(rx_Signal)
+
+        cor1 = corrcoef(sqrt(2/Tb).*s1,rx_Signal(n-(s-1):n));    
+        cor2 = corrcoef(sqrt(2/Tb).*s2,rx_Signal(n-(s-1):n));
+        cor3 = corrcoef(sqrt(2/Tb).*s3,rx_Signal(n-(s-1):n));
+        cor4 = corrcoef(sqrt(2/Tb).*s4,rx_Signal(n-(s-1):n));
+
+        IQ1 = cor1.^2 + cor3.^2;
+        IQ2 = cor2.^2 + cor4.^2;
+        IQ = IQ1-IQ2;
+
+        if(IQ(2) > 0);
+            a = 1;
+        else;
+            a = 0;
+        end   
+          
+        demod2 = [demod2 a];
+        
+        end
+        
+        demod2 = transpose(demod2);
+        
+        BER_theory=[];
+        BER_sim=[];
+        
+        step1 = length(demod2)/11;
+        i1 = 1;
+        i2 = step1;
+        figure(4);
+        subplot(2,1,1); 
+        stairs(x(1:100),'Linewidth',2);  
+        title('Message signal'); 
+        ylabel('Amplitude'); 
+        
+        subplot(2,1,2); 
+        stairs(demod2(1:100),'Linewidth',2);   
+        title('Demodulated'); 
+        ylabel('Amplitude');
+        
+                \end{lstlisting}
+
+
+\section*{Results analysis:}
+    \subsection*{Output waveform:}
+        \subsubsection*{Hardware Implementation:}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.8\textwidth]{FSK output.jpg}
+              \caption{Output waveform of FSK modulation}
+            \end{figure}
+\newpage
+        \subsubsection*{Software Implementation:}
+            \large{Using algorithm:}
+                \begin{figure}[H]
+                  \centering
+                  \includegraphics[width=0.8\textwidth]{FSK mod matlab.png}
+                  \caption{Waveform of Input signal, Carrier signal, \& Output of FSK modulation(simulated)}
+                \end{figure}
+                \begin{figure}[H]
+                  \centering
+                  \includegraphics[width=0.8\textwidth]{FSK channel.png}
+                  \caption{Waveform of noisy signal}
+                \end{figure}
+                \begin{figure}[H]
+                  \centering
+                  \includegraphics[width=0.8\textwidth]{FSK demod matlab.png}
+                  \caption{Waveform of output of FSK demodulation(simulated)}
+                \end{figure}
+        
+    In the practical experiment and in the MATLAB simulation, the FSK modulation was performed successfully. The modulated waveform clearly shows that high carrier frequency is for binary '1' and low carrier frequency is for binary '0'. Figure 3 \& Figure 4 shows the generation of an FSK modulated signal based on the input binary stream. A channel was simulated using an algorithm in MATLAB by introducing additive white Gaussian noise at 10 dB SNR. The received signal (Figure 5) shows noise. The demodulator extracted the base band signal by multiplying the signal received by the carrier and filtering it with a low-pass filter. The recovered digital bit stream (Figure 6) matches the original transmitted data, which means that the signal is successfully retrieved despite noise.  In conclusion, it can be stated that all the implementations effectively confirm the techniques of FSK modulation and demodulation.
+
+\section*{Discussion:}
+    FSK modulation \& demodulation experiment was conducted successfully on the lab \& also in MATLAB. FSK is not very sensitive to noise and attenuation then ASK. Because it uses frequency to show the data and noise added in the amplitude. In demodulation, filtering \& thresholding are important to get the original bit stream back.
+
+\end{document}

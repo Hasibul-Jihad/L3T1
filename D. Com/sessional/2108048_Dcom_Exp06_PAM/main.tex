@@ -1,0 +1,167 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}  % For title formatting
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{caption}
+\geometry{margin=1in}
+\setstretch{1.5}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mypython}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4
+}
+
+\lstset{style=mypython}
+
+\geometry{margin=1in}
+
+
+
+\begin{document}
+
+%cover page
+% \includepdf[pages = {1}]{}
+
+\section*{Objective:}
+\begin{enumerate}
+    \item To generate Pulse Amplitude Modulated (PAM) signals using both natural sampling and sample-and-hold techniques.
+    \item To analyze and compare how natural sampling and sample-and-hold methods affect the shape and characteristics of the PAM signal.
+\end{enumerate}
+
+\section*{Apparatus:}
+
+\begin{itemize}
+    \item For Hardware Implementation
+        \begin{enumerate}
+            \item IT-4201
+            \item Power Supply mod. PSLC/EV
+            \item Digital Oscilloscope
+            \item Connecting Wires
+        \end{enumerate}
+    \item For Software Implementation
+        \begin{enumerate}
+            \item MATLAB R2024a
+        \end{enumerate}
+\end{itemize}
+
+\newpage
+
+\section*{Implementation:}
+    \subsection*{Hardware Implementation:}
+        \large{Block diagram of the setup:}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.7\textwidth]{NS ckt.png}
+              \caption{Experimental setup for Natural sampling}
+            \end{figure}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.7\textwidth]{FS ckt.png}
+              \caption{Experimental setup for Flat-top sampling}
+            \end{figure}
+    
+
+    \subsection*{Software Implementation:}
+        \subsubsection*{Using simulink:}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.8\textwidth]{sim ckt.png}
+              \caption{Experimental setup for PAM}
+            \end{figure}
+
+
+\section*{Results analysis:}
+    \subsection*{Output waveform:}
+        \subsubsection*{Hardware Implementation:}
+            % First row of figures
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{NS.jpg}
+    \caption{Output waveform of Natural sampling}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{FS.jpg}
+    \caption{Output waveform of Flat-top sampling}
+  \end{minipage}
+\end{figure}
+
+\vspace{0.5cm}  % Optional: adds space between figure rows
+
+% Second row of figures
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{ampp 1.jpg}
+    \caption{Output waveform after filtering}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{amp 2.jpg}
+    \caption{Output after amplification}
+  \end{minipage}
+\end{figure}
+
+        \subsubsection*{Software Implementation:}
+            \large{Using algorithm:}
+                \begin{figure}[H]
+                  \centering
+                  \includegraphics[width=0.8\textwidth]{pam in.png}
+                  \caption{Waveform of Input signal}
+                \end{figure}
+                \begin{figure}[H]
+                  \centering
+                  \includegraphics[width=0.8\textwidth]{sim NS pam.png}
+                  \caption{Output waveform of Natural sampling}
+                \end{figure}
+                \begin{figure}[H]
+                  \centering
+                  \includegraphics[width=0.8\textwidth]{sim FS .png}
+                  \caption{Output waveform of Flat-top sampling}
+                \end{figure}
+                \begin{figure}[H]
+                  \centering
+                  \includegraphics[width=0.6\textwidth]{sim in out.png}
+                  \caption{Waveform of Input \& Recovered signal}
+                \end{figure}
+                
+        
+    The experiment on Pulse Amplitude Modulation (PAM) using both natural sampling and flat-top (sample-and-hold) sampling was carried out successfully through both hardware and software implementations. In the hardware setup, the PAM signals were generated using dedicated trainer kits. As shown in Figure 1 and Figure 2, the natural sampling and flat-top sampling methods produce different waveform shapes. The natural sampling signal (Figure 1) retained more of the analog waveform’s shape during the sampling pulses, while the flat-top signal (Figure 2) showed rectangular pulses of constant amplitude, illustrating the sample-and-hold behavior. After passing through a reconstruction filter, the output (Figure 3) showed a smoothed version of the modulated signal. Amplification, shown in Figure 4, was used to restore signal strength for better observation and analysis. In the software implementation using MATLAB Simulink, the PAM process was simulated algorithmically. The input analog waveform is shown in Figure 5, which was then modulated using natural sampling (Figure 6) and flat-top sampling (Figure 7). The difference between the two sampling methods is evident—natural sampling maintains the signal’s slope during the pulse, while flat-top sampling holds the value constant. The final stage of software implementation (Figure 8) shows both the input and the reconstructed signals, verifying that the original analog signal can be recovered effectively after filtering.
+
+    \newpage
+\section*{Discussion:}
+    This experiment demonstrates a comprehensive comparison between natural sampling and flat-top sampling techniques in Pulse Amplitude Modulation. The hardware results show that natural sampling captures the instantaneous amplitude of the input signal with more continuity, while flat-top sampling introduces a plateau-like effect due to its sample-and-hold nature. These waveform differences are significant in practical communication systems, where signal distortion and bandwidth considerations are critical. The software simulation reinforced these observations by visualizing the effects more clearly. Natural sampling produced smoother transitions, while flat-top sampling introduced abrupt changes, which may lead to higher spectral content. However, both methods allowed for successful signal reconstruction after low-pass filtering, as confirmed in the final waveform comparison.
+\end{document}

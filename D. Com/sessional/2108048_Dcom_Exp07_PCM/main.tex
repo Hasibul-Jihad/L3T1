@@ -1,0 +1,188 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}  % For title formatting
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{caption}
+\geometry{margin=1in}
+\setstretch{1.5}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mypython}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4
+}
+
+\lstset{style=mypython}
+
+\geometry{margin=1in}
+
+
+
+\begin{document}
+
+%cover page
+% \includepdf[pages = {1}]{}
+
+\section*{Objective:}
+\begin{enumerate}
+    \item To perform modulation of an analog signal using Pulse Code Modulation (PCM).
+    \item To demodulate the PCM signal and reconstruct the original analog waveform.
+\end{enumerate}
+
+\section*{Apparatus:}
+
+\begin{itemize}
+    \item For Hardware Implementation
+        \begin{enumerate}
+            \item IT-4203 \& 4204
+            \item Power Supply mod. PSLC/EV
+            \item Digital Oscilloscope
+            \item Connecting Wires
+        \end{enumerate}
+    \item For Software Implementation
+        \begin{enumerate}
+            \item MATLAB R2024a
+        \end{enumerate}
+\end{itemize}
+
+\newpage
+
+\section*{Implementation:}
+    \subsection*{Hardware Implementation:}
+        \large{Block diagram of the setup:}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.7\textwidth]{Tx ckt.png}
+              \caption{Experimental setup for PCM Transmitter}
+            \end{figure}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.7\textwidth]{Rx.png}
+              \caption{Experimental setup for PCM Receiver}
+            \end{figure}
+    
+\newpage
+
+    \subsection*{Software Implementation:}
+        \subsubsection*{Using simulink:}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.9\textwidth]{sim ckt.png}
+              \caption{Simulation setup for PCM}
+            \end{figure}
+            
+
+
+\section*{Results analysis:}
+    \subsection*{Output waveform:}
+        \subsubsection*{Hardware Implementation:}
+            \begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{5k in out.jpg}
+    \caption{Input \& Output waveform of 500 Hz analog signal}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{msg in out.jpg}
+    \caption{Input \& Output waveform of voice signal}
+  \end{minipage}
+\end{figure}
+
+            \begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{sampling.jpg}
+    \caption{Output waveform after sampling}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{PCM out.jpg}
+    \caption{Output waveform of the PCM Transmitter}
+  \end{minipage}
+\end{figure}
+
+
+        \subsubsection*{Software Implementation:}
+            \large{Using simulink:}
+                \begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{sim in.png}
+    \caption{Output waveform of Input signal}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{sim sampling.png}
+    \caption{Output waveform after sampling}
+  \end{minipage}
+  
+  \vspace{0.5cm}
+  
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{encoding.png}
+    \caption{Output waveform after encoding}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{bit to int.png}
+    \caption{Output waveform after bit to integer conversion}
+  \end{minipage}
+  
+  \vspace{0.5cm}
+  
+  \begin{minipage}[b]{0.98\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{filter sim.png}
+    \caption{Output waveform after filtering}
+  \end{minipage}
+\end{figure}
+
+                \begin{figure}[H]
+                  \centering
+                  \includegraphics[width=0.8\textwidth]{sim in out.png}
+                  \caption{Output waveform of input \& output waveform}
+                \end{figure}
+                
+        
+    The experiment on Pulse Code Modulation (PCM) was successfully carried out using both hardware implementation and Simulink-based software simulation. In the hardware implementation, the input analog signals—such as a 500 Hz sine wave and a voice signal—were passed through a PCM transmitter and receiver setup. As shown in Figure 1 and Figure 2, the input and output waveforms of both the sine and voice signals were nearly identical, confirming successful transmission and reception. Figure 3 illustrates the sampled version of the input signal, showing discrete-time representation required for digital processing. Figure 4 displays the output of the PCM transmitter, where quantization and encoding are visible as digital pulses. For the software implementation using Simulink, the PCM process was modeled step by step. Figure 5 to Figure 9 depict each stage of the simulation. The original analog input waveform (Figure 5) was sampled (Figure 6), encoded (Figure 7), and converted to a bitstream represented in integer form (Figure 8). The signal was then filtered to smooth transitions between levels (Figure 9). Finally, Figure 10 shows the reconstructed waveform after decoding, which closely resembles the original input.
+
+    
+\section*{Discussion:}
+    The experiment demonstrated a successful implementation of PCM for analog-to-digital signal conversion. Both hardware and software results were consistent with theoretical expectations. In the hardware setup, the accurate reconstruction of the input sine and voice signals at the receiver end confirmed that the PCM circuit effectively digitized, transmitted, and reconstructed the analog signals with minimal distortion. In the simulation, each stage of PCM was clearly visualized, providing deeper insight into the internal processes. The sampling rate was high enough to capture the analog waveform accurately, and the encoding process translated these values into a digital bitstream suitable for transmission. The final filtered and reconstructed output waveform confirmed the system’s fidelity.
+\end{document}

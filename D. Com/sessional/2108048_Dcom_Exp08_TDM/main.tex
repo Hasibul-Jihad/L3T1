@@ -1,0 +1,147 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}  % For title formatting
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{caption}
+\geometry{margin=1in}
+\setstretch{1.5}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mypython}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4
+}
+
+\lstset{style=mypython}
+
+\geometry{margin=1in}
+
+
+
+\begin{document}
+
+%cover page
+% \includepdf[pages = {1}]{}
+
+\section*{Objective:}
+\begin{enumerate}
+    \item To implement Time Division Multiplexing (TDM) for combining multiple input signals into a single channel for transmission.
+    \item To observe and analyze the multiplexed and demultiplexed signals.
+\end{enumerate}
+
+\section*{Apparatus:}
+
+\begin{itemize}
+    \item For Hardware Implementation
+        \begin{enumerate}
+            \item IT-4202
+            \item Power Supply mod. PSLC/EV
+            \item Digital Oscilloscope
+            \item Connecting Wires
+        \end{enumerate}
+    \item For Software Implementation
+        \begin{enumerate}
+            \item MATLAB R2024a
+        \end{enumerate}
+\end{itemize}
+
+\newpage
+
+\section*{Implementation:}
+    \subsection*{Hardware Implementation:}
+        \large{Block diagram of the setup:}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.7\textwidth]{TDM ckt.png}
+              \caption{Experimental setup for TDM}
+            \end{figure}
+    
+\newpage
+
+    \subsection*{Software Implementation:}
+        \subsubsection*{Using simulink:}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.9\textwidth]{sim ckt.png}
+              \caption{Simulation setup for TDM}
+            \end{figure}
+            
+
+
+\section*{Results analysis:}
+    \subsection*{Output waveform:}
+        \subsubsection*{Hardware Implementation:}
+            \begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{250.jpg}
+    \caption{TDM \& recovered 250 Hz siganl}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{500.jpg}
+    \caption{TDM \& recovered 500 Hz siganl}
+  \end{minipage}
+\end{figure}
+
+            \begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{1.jpg}
+    \caption{TDM \& recovered 1 GHz siganl}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{2.jpg}
+    \caption{TDM \& recovered 2 GHz siganl}
+  \end{minipage}
+\end{figure}
+
+\newpage
+        \subsubsection*{Software Implementation:}
+            \large{Using simulink:}
+                
+                \begin{figure}[H]
+                  \centering
+                  \includegraphics[width=\textwidth]{sim out.png}
+                    \caption{Output waveform of TDM}
+                \end{figure}
+                
+        
+    The Time Division Multiplexing (TDM) experiment was successfully implemented using both hardware and software setups. The hardware implementation involved multiplexing input signals of various frequencies and transmitting them through a single communication channel. As shown in the waveforms, the TDM signal and the recovered individual signals were clearly visible. In Figure 1 and Figure 2, the signals of 250 Hz and 500 Hz were successfully extracted from the multiplexed signal, indicating proper synchronization and switching. Similarly, Figure 3 and Figure 4 demonstrate the accurate recovery of higher frequency signals at 1 kHz and 2 kHz, confirming that the system effectively handled multiple channels without distortion or overlap. The software implementation using Simulink, as illustrated in Figure 5, further validated the operation of TDM. The simulation showed a clean multiplexed waveform and confirmed the sequential transmission of input signals within allocated time slots. The simulation closely matched the behavior observed in the hardware, thus reinforcing the correctness of the implementation.
+
+    
+\section*{Discussion:}
+    The TDM experiment demonstrated the core principle of combining multiple signals over a single channel by assigning each a distinct time slot. Both hardware and software outputs validated this functionality. In hardware, the proper timing and switching enabled the accurate recovery of signals of different frequencies, without significant interference or distortion. The oscilloscope traces confirmed that the demultiplexed signals retained their original shape and frequency, indicating minimal loss during transmission.
+\end{document}

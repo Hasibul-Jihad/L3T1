@@ -1,0 +1,209 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}  % For title formatting
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{caption}
+\geometry{margin=1in}
+\setstretch{1.5}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mypython}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4
+}
+
+\lstset{style=mypython}
+
+\geometry{margin=1in}
+
+
+
+\begin{document}
+
+%cover page
+% \includepdf[pages = {1}]{}
+
+\section*{Objective:}
+\begin{enumerate}
+    \item To understand the modulation and demodulation of Quadrature Phase Shift Keying (QPSK).
+    \item To implement and observe Quadrature Phase Shift Keying (QPSK) modulation and demodulation waveform using both practical setup and MATLAB.
+    \item To examine the attenuation \& noise effect on Quadrature Phase Shift Keying (QPSK) modulated signal.
+\end{enumerate}
+
+\section*{Apparatus:}
+
+\begin{itemize}
+    \item For Hardware Implementation
+        \begin{enumerate}
+            \item Experimental Module mod.MCM31/EV
+            \item Power Supply mod. PSLC/EV
+            \item Digital Oscilloscope
+            \item Connecting Wires
+        \end{enumerate}
+    \item For Software Implementation
+        \begin{enumerate}
+            \item MATLAB R2024a
+        \end{enumerate}
+\end{itemize}
+
+\newpage
+
+\section*{Implementation:}
+    \subsection*{Hardware Implementation:}
+        \large{Block diagram of the setup:}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.8\textwidth]{mod.png}
+              \caption{Experimental setup for QPSK modulation}
+            \end{figure}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.8\textwidth]{demod.png}
+              \caption{Experimental setup for QPSK demodulation}
+            \end{figure}
+    
+\newpage
+
+    \subsection*{Software Implementation:}
+        \subsubsection*{Using simulink:}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.9\textwidth]{QPSK sim ckt.png}
+              \caption{Simulation setup for QPSK}
+            \end{figure}
+
+\section*{Results analysis:}
+    \subsection*{Output waveform:}
+        \subsubsection*{Hardware Implementation:}
+            % Row 1
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=5cm]{input_I_Q.jpg}
+    \caption{Input bit stream (message signal, carrier signal, I \&, Q)}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=5cm]{carrier_I_Q.jpg}
+    \caption{Waveform of carrier signal for I \& Q}
+  \end{minipage}
+\end{figure}
+
+% Row 2
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=5cm]{mod_I_Q (2).jpg}
+    \caption{Modulated waveform of I \& Q signal}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=5cm]{psk mod.jpg}
+    \caption{Modulated waveform of the message}
+  \end{minipage}
+\end{figure}
+
+% Row 3
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=5cm]{wo_noise_attenution.jpg}
+    \caption{Without any noise or attenuation in the modulated signal}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=5cm]{photo_2025-07-18_08-17-05.jpg}
+    \caption{Effect of noise in the modulated signal}
+  \end{minipage}
+\end{figure}
+
+
+            \begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{effect of noise.jpg}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{effect of incresing noise.jpg}
+  \end{minipage}
+  \caption{Effect of noise on QPSK modulation}
+\end{figure}
+            \begin{figure}[H]
+  \centering
+
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=5cm]{effect of attenuation.jpg}
+    \caption{Effect of attenuation}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=5cm]{effect of noise_attenuation.jpg}
+    \caption{Effect of noise \& attenuation}
+  \end{minipage}
+
+\end{figure}
+
+        \subsubsection*{Software Implementation:}
+            \large{Using simulink:}
+                \begin{figure}[H]
+  \centering
+
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{I input out.png}
+    \caption{Waveform of Input \& Output of I (simulated)}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Q input out.png}
+    \caption{Waveform of Input \& Output of Q (simulated)}
+  \end{minipage}
+
+\end{figure}
+
+        
+    The practical experiment on Quadrature Phase Shift Keying (QPSK) modulation was conducted successfully, and the obtained results were in full agreement with theoretical expectations. As shown in Figure 3, the input bit stream (message signal) was correctly grouped into pairs and mapped into corresponding I (In-phase) and Q (Quadrature-phase) components. A sinusoidal carrier signal, presented in Figure 4, was used to modulate both the I and Q branches individually. The resulting modulated waveforms of I and Q components (Figure 5) displayed phase changes corresponding to each input bit pair. These components were then combined to generate the final QPSK-modulated waveform, as shown in Figure 6, accurately encoding the original message signal through distinct phase transitions. The ideal constellation diagram without any external distortion, shown in Figure 7, featured four well-defined points located symmetrically at 0°, 90°, 180°, and 270°, representing the four QPSK symbols. Upon introducing noise, the effects were clearly observed in Figure 8 (modulated waveform with noise) and Figure 9 (constellation diagram with noise), where the symbol points became scattered around their ideal positions due to the influence of noise, though they remained distinguishable. In Figure 10, the effect of attenuation was evident as all constellation points shifted toward the origin, showing amplitude reduction while preserving relative phase. Finally, Figure 11 demonstrated the combined impact of noise and attenuation, with constellation points both dispersed and contracted, yet still retaining their positions within the correct quadrant regions. These results confirm that the QPSK modulation was implemented correctly in the practical setup. The observed waveforms and constellation patterns under ideal and impaired conditions validate the expected theoretical behavior of QPSK.
+
+\section*{Discussion:}
+    The QPSK modulation was successfully implemented and tested through both practical experimentation and simulation. The input bit stream was correctly mapped to I and Q components, and the resulting modulated waveforms and constellation diagrams matched the theoretical expectations. Under ideal conditions, the constellation points appeared clearly at the expected phases, while the effects of noise and attenuation caused predictable distortions—demonstrating the system's robustness and alignment with theoretical behavior.
+
+\end{document}

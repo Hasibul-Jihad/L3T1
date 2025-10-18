@@ -1,0 +1,132 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}  % For title formatting
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{caption}
+\geometry{margin=1in}
+\setstretch{1.5}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mypython}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4
+}
+
+\lstset{style=mypython}
+
+\geometry{margin=1in}
+
+
+
+\begin{document}
+
+%cover page
+% \includepdf[pages = {1}]{}
+
+\section*{Objective:}
+\begin{enumerate}
+    \item To understand the modulation and demodulation of Binary Phase Shift Keying (BPSK).
+    \item To implement and observe Binary Phase Shift Keying (BPSK) modulation and demodulation waveform using both practical setup and MATLAB.
+\end{enumerate}
+
+\section*{Apparatus:}
+
+\begin{itemize}
+    \item For Hardware Implementation
+        \begin{enumerate}
+            \item Experimental Module mod.MCM31/EV
+            \item Power Supply mod. PSLC/EV
+            \item Digital Oscilloscope
+            \item Connecting Wires
+        \end{enumerate}
+    \item For Software Implementation
+        \begin{enumerate}
+            \item MATLAB R2024a
+        \end{enumerate}
+\end{itemize}
+
+\newpage
+
+\section*{Implementation:}
+    \subsection*{Hardware Implementation:}
+        \large{Block diagram of the setup:}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.8\textwidth]{Mod ckt.png}
+              \caption{Experimental setup for BPSK modulation}
+            \end{figure}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.8\textwidth]{demod ckt.png}
+              \caption{Experimental setup for BPSK demodulation}
+            \end{figure}
+    
+
+
+    \subsection*{Software Implementation:}
+        \subsubsection*{Using simulink:}
+            \begin{figure}[H]
+              \centering
+              \includegraphics[width=0.9\textwidth]{bpsk sim ckt.png}
+              \caption{Simulation setup for BPSK}
+            \end{figure}
+            
+\section*{Results analysis:}
+    \subsection*{Output waveform:}
+        \subsubsection*{Hardware Implementation:}
+            \begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{BPSK mod.jpg}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{BPSK mod 2.jpg}
+  \end{minipage}
+  \caption{Modulated signal by BPSK}
+\end{figure}
+
+            \newpage
+        \subsubsection*{Software Implementation:}
+            \large{Using simulink:}
+                \begin{figure}[H]
+                  \centering
+                  \includegraphics[width=0.8\textwidth]{bpsk in out.png}
+                  \caption{Waveform of Input, Modulated \& Output signal}
+                \end{figure}
+        
+    The practical experiment on Binary Phase Shift Keying (BPSK) modulation and demodulation was conducted successfully, and the results closely aligned with theoretical predictions. As illustrated in Figure 1, the experimental setup for BPSK modulation was properly configured, enabling accurate phase modulation of the input binary data. The corresponding demodulation setup is depicted in Figure 2, designed to recover the transmitted data from the received BPSK signal. To verify the operation, a simulation setup was developed, as shown in Figure 3, which replicated the BPSK process in a controlled environment. In BPSK, each bit of the input message signal is represented by a specific phase—typically 0° for binary '1' and 180° for binary '0'. The modulated signal, shown in Figure 4, clearly demonstrates these phase shifts in the carrier waveform, reflecting the input bit transitions. In Figure 5, the waveforms of the input signal, the BPSK-modulated signal, and the recovered output signal are displayed together. The modulated waveform exhibits a phase reversal whenever the input bit changes from '1' to '0' or vice versa, which is characteristic of BPSK. The output waveform successfully reconstructs the original input bits, validating the accuracy of both modulation and demodulation.
+    
+\section*{Discussion:}
+    The BPSK modulation was successfully carried out and verified through both experimental setup and simulation. The input binary data was accurately translated into phase-shifted signals, and the modulated output clearly reflected the expected 0° and 180° phase transitions. The observed waveforms matched theoretical predictions, confirming correct modulation and demodulation. Although no constellation diagram was included, the clean phase shifts and successful data recovery indicate proper BPSK operation. Overall, the system showed reliable performance under ideal conditions, validating the fundamental characteristics of BPSK.
+
+\end{document}
